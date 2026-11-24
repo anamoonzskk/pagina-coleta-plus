@@ -1,40 +1,43 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabaseClient";
 import "./AvisosPage.css";
 
-const avisosExemplo = [
-  {
-    id: 1,
-    data: "HOJE • 08:30",
-    titulo: "Alteração de rota no Centro",
-    descricao:
-      "A coleta será realizada no período da tarde devido à manutenção.",
-    cor: "laranja",
-    comunicado:
-      "Devido à manutenção, a coleta no Centro será realizada no período da tarde."
-  },
-  {
-    id: 2,
-    data: "ONTEM • 16:10",
-    titulo: "Feriado municipal",
-    descricao: "Confira o calendário especial de coleta desta semana.",
-    cor: "verde",
-    comunicado:
-      "Consulte o calendário especial de coleta durante o feriado municipal."
-  },
-  {
-    id: 3,
-    data: "25 OUT • 10:00",
-    titulo: "Manutenção programada",
-    descricao: "Algumas regiões poderão ter atraso temporário.",
-    cor: "verde",
-    comunicado:
-      "Algumas regiões poderão apresentar atrasos temporários devido à manutenção programada."
-  }
-];
-
-function AvisosPage({ ocorrencias }) {
+function AvisosPage() {
+  const [avisos, setAvisos] = useState([]);
   const [avisoAberto, setAvisoAberto] = useState(null);
-  const avisos = [...ocorrencias, ...avisosExemplo];
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    async function carregarAvisos() {
+      const { data, error } = await supabase
+        .from("avisos")
+        .select("*")
+        .order("criado_em", { ascending: false });
+
+      if (error) {
+        setErro("Não foi possível carregar os avisos.");
+        console.error(error);
+      } else {
+        setAvisos(data || []);
+      }
+
+      setCarregando(false);
+    }
+
+    carregarAvisos();
+  }, []);
+
+  function formatarData(data) {
+    return new Date(data)
+      .toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      })
+      .toUpperCase();
+  }
 
   return (
     <div className="avisos-page">
@@ -42,19 +45,38 @@ function AvisosPage({ ocorrencias }) {
         <section className="banner">
           <div className="banner-texto">
             <h1>Avisos da coleta</h1>
-            <p>Acompanhe atualizações, mudanças e comunicados oficiais.</p>
+            <p>
+              Acompanhe atualizações, mudanças
+              e comunicados oficiais.
+            </p>
           </div>
         </section>
 
         <section className="lista-avisos">
+          {carregando && <p>Carregando avisos...</p>}
+
+          {erro && <p>{erro}</p>}
+
+          {!carregando && !erro && avisos.length === 0 && (
+            <p>Nenhum aviso publicado no momento.</p>
+          )}
+
           {avisos.map((aviso) => (
-            <article key={aviso.id} className={`aviso aviso-${aviso.cor}`}>
+            <article
+              key={aviso.id}
+              className={`aviso aviso-${aviso.cor}`}
+            >
               <div className="barra-lateral"></div>
+
               <div className="aviso-conteudo">
-                <span className="aviso-data">{aviso.data}</span>
+                <span className="aviso-data">
+                  {formatarData(aviso.criado_em)}
+                </span>
+
                 <h2>{aviso.titulo}</h2>
                 <p>{aviso.descricao}</p>
               </div>
+
               <button
                 className="ler-comunicado"
                 onClick={() => setAvisoAberto(aviso)}
@@ -85,7 +107,11 @@ function AvisosPage({ ocorrencias }) {
             >
               ×
             </button>
-            <h2 id="modal-titulo">{avisoAberto.titulo}</h2>
+
+            <h2 id="modal-titulo">
+              {avisoAberto.titulo}
+            </h2>
+
             <p>{avisoAberto.comunicado}</p>
           </div>
         </div>

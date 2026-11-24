@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import OcorrenciaForm from "./components/Ocorrência";
@@ -5,64 +6,67 @@ import ComoFunciona from "./components/ComoFunciona";
 import HomePage from "./components/HomePage";
 import HorariosPage from "./components/HorariosPage";
 import AvisosPage from "./components/AvisosPage";
+import AdminPage from "./components/AdminPage";
 import "./App.css";
 
+const rotas = [
+  "inicio",
+  "horarios",
+  "avisos",
+  "ocorrencias",
+  "admin"
+];
+
+function obterPagina() {
+  const rota = window.location.hash.slice(1);
+  return rotas.includes(rota) ? rota : "inicio";
+}
+
 function App() {
-  const [ocorrencias, setOcorrencias] = useState([]);
-  const [pagina, setPagina] = useState(() => {
-    const rota = window.location.hash.slice(1);
-    return ["horarios", "avisos", "ocorrencias"].includes(rota) ? rota : "inicio";
-  });
+  const [pagina, setPagina] = useState(obterPagina);
 
   function navegar(destino) {
-    const rotaValida = ["inicio", "horarios", "avisos", "ocorrencias"].includes(destino);
-    const proximaPagina = rotaValida ? destino : "inicio";
+    const proximaPagina = rotas.includes(destino)
+      ? destino
+      : "inicio";
+
+    window.location.hash = proximaPagina;
     setPagina(proximaPagina);
-    window.history.pushState(null, "", `#${proximaPagina}`);
     window.scrollTo(0, 0);
-  }
-
-  function registrarOcorrencia(dados) {
-    const dataRegistro = new Date();
-    const dataFormatada = dataRegistro.toLocaleString("pt-BR", {
-      dateStyle: "short",
-      timeStyle: "short"
-    });
-
-    setOcorrencias((atuais) => [
-      {
-        id: `ocorrencia-${dataRegistro.getTime()}-${atuais.length}`,
-        data: `NOVA • ${dataFormatada}`,
-        titulo: dados.tipo,
-        descricao: `Bairro ${dados.bairro} • Data da coleta: ${dados.data}`,
-        cor: "verde",
-        comunicado: `Ocorrência registrada: ${dados.tipo}, no bairro ${dados.bairro}, referente à coleta de ${dados.data}.`
-      },
-      ...atuais
-    ]);
-    navegar("avisos");
   }
 
   useEffect(() => {
     function restaurarPagina() {
-      const rota = window.location.hash.slice(1);
-      setPagina(
-        ["horarios", "avisos", "ocorrencias"].includes(rota) ? rota : "inicio"
-      );
+      setPagina(obterPagina());
       window.scrollTo(0, 0);
     }
 
-    window.addEventListener("popstate", restaurarPagina);
-    return () => window.removeEventListener("popstate", restaurarPagina);
+    window.addEventListener("hashchange", restaurarPagina);
+
+    return () => {
+      window.removeEventListener(
+        "hashchange",
+        restaurarPagina
+      );
+    };
   }, []);
 
   return (
     <div className="app">
       <Header onNavigate={navegar} />
 
-      {pagina === "inicio" && <HomePage onNavigate={navegar} />}
-      {pagina === "horarios" && <HorariosPage />}
-      {pagina === "avisos" && <AvisosPage ocorrencias={ocorrencias} />}
+      {pagina === "inicio" && (
+        <HomePage onNavigate={navegar} />
+      )}
+
+      {pagina === "horarios" && (
+        <HorariosPage />
+      )}
+
+      {pagina === "avisos" && (
+<AvisosPage />
+      )}
+
       {pagina === "ocorrencias" && (
         <main className="conteudo" id="ocorrencias">
           <div className="titulo-pagina">
@@ -74,10 +78,14 @@ function App() {
           </div>
 
           <div className="layout-ocorrencia">
-            <OcorrenciaForm onEnviarOcorrencia={registrarOcorrencia} />
+            <OcorrenciaForm />
             <ComoFunciona />
           </div>
         </main>
+      )}
+
+      {pagina === "admin" && (
+        <AdminPage />
       )}
     </div>
   );
