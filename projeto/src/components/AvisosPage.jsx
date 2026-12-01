@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import "./AvisosPage.css";
+
+const MapaColeta = lazy(() => import("./MapaColeta"));
 
 function AvisosPage() {
   const [avisos, setAvisos] = useState([]);
@@ -51,6 +53,10 @@ function AvisosPage() {
             </p>
           </div>
         </section>
+
+        <Suspense fallback={<p>Carregando mapa de coletas...</p>}>
+          <MapaColeta />
+        </Suspense>
 
         <section className="lista-avisos">
           {carregando && <p>Carregando avisos...</p>}

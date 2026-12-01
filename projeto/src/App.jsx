@@ -7,6 +7,7 @@ import HomePage from "./components/HomePage";
 import HorariosPage from "./components/HorariosPage";
 import AvisosPage from "./components/AvisosPage";
 import AdminPage from "./components/AdminPage";
+import Chatbot from "./components/Chatbot";
 import "./App.css";
 
 const rotas = [
@@ -87,6 +88,8 @@ function App() {
       {pagina === "admin" && (
         <AdminPage />
       )}
+
+      <Chatbot />
     </div>
   );
 }

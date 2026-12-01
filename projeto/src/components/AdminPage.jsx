@@ -1,8 +1,10 @@
 import GerenciarAvisos from "./GerenciarAvisos";
 import GerenciarHorarios from "./GerenciarHorarios";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import "./AdminPage.css";
+
+const GerenciarAvisosMapa = lazy(() => import("./GerenciarAvisosMapa"));
 
 
 const statusDisponiveis = [
@@ -240,6 +242,13 @@ function AdminPage() {
   </button>
 
   <button
+    className={aba === "mapa" ? "ativa" : ""}
+    onClick={() => setAba("mapa")}
+  >
+    Avisos no mapa
+  </button>
+
+  <button
     className={aba === "horarios" ? "ativa" : ""}
     onClick={() => setAba("horarios")}
   >
@@ -247,6 +256,11 @@ function AdminPage() {
   </button>
 </div>
 {aba === "avisos" && <GerenciarAvisos />}
+{aba === "mapa" && (
+  <Suspense fallback={<p>Carregando gerenciamento do mapa...</p>}>
+    <GerenciarAvisosMapa />
+  </Suspense>
+)}
 {aba === "horarios" && <GerenciarHorarios />}
 
 {aba === "ocorrencias" && (
