@@ -24,6 +24,8 @@ function AdminPage() {
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
   const [salvandoId, setSalvandoId] = useState(null);
+const [fotoVisualizada, setFotoVisualizada] = useState(null);
+const [carregandoFoto, setCarregandoFoto] = useState(null);
 
   useEffect(() => {
     let ativo = true;
@@ -114,12 +116,15 @@ function AdminPage() {
     setSenha("");
   }
 
-  async function sair() {
-    await supabase.auth.signOut();
-    setUsuario(null);
-    setAutorizado(false);
-    setOcorrencias([]);
-  }
+async function sair() {
+  setFotoVisualizada(null);
+
+  await supabase.auth.signOut();
+
+  setUsuario(null);
+  setAutorizado(false);
+  setOcorrencias([]);
+}
 
   async function atualizarStatus(id, novoStatus) {
     setSalvandoId(id);
@@ -147,7 +152,35 @@ function AdminPage() {
 
     setSalvandoId(null);
   }
+async function visualizarFoto(caminho) {
+  if (!caminho || !autorizado) return;
 
+  setCarregandoFoto(caminho);
+  setMensagem("");
+
+  try {
+    const { data, error } = await supabase
+      .storage
+      .from("fotos-ocorrencias")
+      .createSignedUrl(caminho, 300);
+
+    if (error) {
+      throw error;
+    }
+
+    setFotoVisualizada(data.signedUrl);
+
+  } catch (erro) {
+    console.error("Erro ao visualizar foto:", erro);
+
+    setMensagem(
+      "Não foi possível visualizar a imagem."
+    );
+
+  } finally {
+    setCarregandoFoto(null);
+  }
+}
   const total = ocorrencias.length;
   const pendentes = ocorrencias.filter(
     (item) => item.status === "Pendente"
@@ -315,8 +348,10 @@ function AdminPage() {
                 <tr>
                   <th>Bairro</th>
                   <th>Endereço</th>
+                  <th>E-mail</th>
                   <th>Tipo</th>
                   <th>Descrição</th>
+                  <th>Foto</th>
                   <th>Data da coleta</th>
                   <th>Status</th>
                 </tr>
@@ -325,11 +360,43 @@ function AdminPage() {
               <tbody>
                 {ocorrenciasFiltradas.map((item) => (
                   <tr key={item.id}>
-                    <td>{item.bairro}</td>
-                    <td>{item.endereco}</td>
-                    <td>{item.tipo}</td>
-                    <td>{item.descricao}</td>
-                    <td>{item.data_coleta || "—"}</td>
+          <td>{item.bairro}</td>
+<td>{item.endereco}</td>
+
+<td>
+  {item.email ? (
+    <a
+      href={`mailto:${item.email}`}
+      className="admin-email-link"
+    >
+      {item.email}
+    </a>
+  ) : (
+    "Não informado"
+  )}
+</td>
+
+<td>{item.tipo}</td>
+<td>{item.descricao}</td>
+<td>
+  {item.foto_path ? (
+    <button
+      type="button"
+      className="admin-botao-foto"
+      disabled={carregandoFoto !== null}
+      onClick={() => visualizarFoto(item.foto_path)}
+    >
+      {carregandoFoto === item.foto_path
+        ? "Carregando..."
+        : "Visualizar foto"}
+    </button>
+  ) : (
+    <span className="admin-sem-foto">
+      Sem foto
+    </span>
+  )}
+</td>
+<td>{item.data_coleta || "—"}</td>
                     <td>
                       <select
                         value={item.status}
@@ -354,6 +421,49 @@ function AdminPage() {
       </section>
       </>
 )}
+
+{fotoVisualizada && (
+  <div
+    className="admin-modal-foto"
+    onClick={() => setFotoVisualizada(null)}
+  >
+    <div
+      className="admin-modal-conteudo"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Foto da ocorrência"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="admin-modal-topo">
+        <h2>Foto da ocorrência</h2>
+
+        <button
+          type="button"
+          className="admin-fechar-foto"
+          aria-label="Fechar imagem"
+          onClick={() => setFotoVisualizada(null)}
+        >
+          ×
+        </button>
+      </div>
+
+      <img
+        src={fotoVisualizada}
+        alt="Foto enviada pelo morador"
+        className="admin-imagem-ocorrencia"
+      />
+
+      <button
+        type="button"
+        className="admin-botao-foto"
+        onClick={() => setFotoVisualizada(null)}
+      >
+        Fechar imagem
+      </button>
+    </div>
+  </div>
+)}
+
     </main>
   );
 }

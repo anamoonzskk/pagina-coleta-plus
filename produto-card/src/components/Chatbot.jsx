@@ -254,7 +254,29 @@ function Chatbot() {
       return "Separe corretamente os resíduos e nunca descarte lixo em ruas, terrenos ou rios.";
     }
 
-    return "Não entendi sua pergunta. Você pode perguntar sobre horários, bairros, dias de coleta ou reciclagem.";
+    // Consulta a IA somente quando não houver resposta programada.
+    if (pergunta.length > 500) {
+      return "Digite uma pergunta de até 500 caracteres.";
+    }
+
+    // Proteção básica: não encaminha e-mails, números longos ou endereços explícitos.
+    if (/@|(?:\d[.()\s+-]*){8,}|\b(?:cpf|rg|senha|meu endereco|minha rua)\b/i.test(texto)) {
+      return "Por segurança, reformule sua pergunta sem dados pessoais.";
+    }
+
+    try {
+      const { data, error } = await supabase.functions.invoke("chatbot-ia", {
+        body: { pergunta }
+      });
+
+      if (error || typeof data?.resposta !== "string" || !data.resposta.trim()) {
+        return "A inteligência artificial está indisponível no momento. Você ainda pode consultar os horários e registrar ocorrências pelo Coleta+.";
+      }
+
+      return data.resposta;
+    } catch {
+      return "Não consegui consultar a inteligência artificial. Tente novamente mais tarde.";
+    }
   }
 
   async function enviarMensagem() {
@@ -359,6 +381,7 @@ function Chatbot() {
               type="text"
               aria-label="Mensagem para o ColetaBot"
               placeholder="Digite sua dúvida..."
+              maxLength={500}
               value={mensagem}
               onChange={(event) => setMensagem(event.target.value)}
             />

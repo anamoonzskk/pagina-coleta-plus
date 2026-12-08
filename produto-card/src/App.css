@@ -255,3 +255,92 @@
     grid-column: span 1;
   }
 }
+.email-ajuda {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.upload-area {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.upload-area:hover {
+  background-color: #e5eee7;
+}
+
+.botao-remover-foto {
+  background: transparent;
+  color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 8px;
+  padding: 8px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.botao-remover-foto:hover {
+  background-color: #fce8e8;
+}
+/* ANEXO DE IMAGENS */
+
+.upload-area {
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+  border: none;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.upload-area:hover {
+  background-color: #e5eee7;
+}
+
+.upload-area:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-arquivo {
+  display: none;
+}
+
+/* PRÉVIA DA IMAGEM */
+
+.preview-foto {
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #f4f6f0;
+  border-radius: 12px;
+}
+
+.preview-foto img {
+  display: block;
+  max-width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 0 auto;
+}
+
+/* BOTÃO DE REMOVER IMAGEM */
+
+.botao-remover-foto {
+  background: transparent;
+  color: #c62828;
+  border: 1px solid #c62828;
+  border-radius: 8px;
+  padding: 8px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.botao-remover-foto:hover {
+  background-color: #fce8e8;
+}
