@@ -58,6 +58,13 @@
   margin: 0 auto;
 }
 
+.ocorrencia-page {
+  max-width: none;
+  min-height: calc(100vh - 60px);
+  background: #f6f4ed;
+  box-sizing: border-box;
+}
+
 .titulo-pagina {
   margin-bottom: 26px;
 }
@@ -284,6 +291,113 @@
 
 .botao-remover-foto:hover {
   background-color: #fce8e8;
+}
+
+.pagina-publica-entrada {
+  animation: pagina-publica-entrada 520ms ease-out both;
+}
+
+@keyframes pagina-publica-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-publica-entrada {
+    animation: none;
+  }
+}
+
+/* NOVO DESIGN COLETA+ */
+
+.app {
+  background: #f6f4ed;
+  color: #14252a;
+}
+
+.header {
+  padding: 12px 5%;
+  border: 0;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 5px 18px #123a2020;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-symbol {
+  font-size: 58px;
+  color: #079b20;
+  line-height: 1;
+}
+
+.logo-titulo h2 {
+  font-size: 38px;
+  color: #101713;
+  letter-spacing: -1.5px;
+}
+
+.logo-titulo h2 span {
+  color: #079b20;
+}
+
+.logo p {
+  font-size: 14px;
+  color: #26332a;
+}
+
+.menu {
+  gap: clamp(8px, 2vw, 35px);
+  flex-wrap: wrap;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #15232a;
+}
+
+.menu a[aria-current="page"],
+.menu a:hover {
+  background: #dcf4df;
+  color: #087a21;
+}
+
+@media (max-width: 850px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .menu {
+    justify-content: center;
+  }
+
+  .menu a {
+    font-size: 14px;
+    padding: 9px;
+  }
+
+  .logo-titulo h2 {
+    font-size: 30px;
+  }
 }
 /* ANEXO DE IMAGENS */
 
