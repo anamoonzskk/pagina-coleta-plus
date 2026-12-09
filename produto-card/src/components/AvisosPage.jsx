@@ -4,7 +4,7 @@ import "./AvisosPage.css";
 
 const MapaColeta = lazy(() => import("./MapaColeta"));
 
-function AvisosPage() {
+function AvisosPage({ onNavigate, somenteMapaEAvisos = false }) {
   const [avisos, setAvisos] = useState([]);
   const [avisoAberto, setAvisoAberto] = useState(null);
   const [carregando, setCarregando] = useState(true);
@@ -44,27 +44,82 @@ function AvisosPage() {
   return (
     <div className="avisos-page">
       <main>
-        <section className="banner">
-          <div className="banner-texto">
-            <h1>Avisos da coleta</h1>
-            <p>
-              Acompanhe atualizações, mudanças
-              e comunicados oficiais.
-            </p>
-          </div>
-        </section>
+        {!somenteMapaEAvisos && (
+          <section className="banner">
+            <div className="banner-texto">
+              <span className="banner-etiqueta">INFORMAÇÃO PARA A CIDADE</span>
+              <h1>Avisos da coleta</h1>
 
-        <Suspense fallback={<p>Carregando mapa de coletas...</p>}>
-          <MapaColeta />
+              <p>
+                Acompanhe atualizações, mudanças
+                e comunicados oficiais.
+              </p>
+
+              <button
+                className="banner-link"
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById("lista-comunicados")
+                    ?.scrollIntoView({
+                      behavior: "smooth"
+                    })
+                }
+              >
+                Ver avisos
+              </button>
+            </div>
+          </section>
+        )}
+
+        <Suspense
+          fallback={<p className="avisos-carregando-mapa">Carregando mapa de coletas...</p>}
+        >
+          <MapaColeta onNavigate={onNavigate} />
         </Suspense>
 
-        <section className="lista-avisos">
-          {carregando && <p>Carregando avisos...</p>}
+        <section
+          className="lista-avisos"
+          id="lista-comunicados"
+        >
+          <header className="lista-avisos-cabecalho">
+            <div>
+              <p>INFORMAÇÕES E ATUALIZAÇÕES</p>
+              <h2>Comunicados da coleta</h2>
+            </div>
 
-          {erro && <p>{erro}</p>}
+            {!somenteMapaEAvisos && (
+              <button
+                className="banner-link registrar-ocorrencia"
+                type="button"
+                onClick={() => onNavigate("ocorrencias")}
+              >
+                Registrar ocorrência
+              </button>
+            )}
+          </header>
+
+          {carregando && (
+            <p className="avisos-estado" role="status">Carregando avisos...</p>
+          )}
+
+          {erro && <p className="avisos-estado erro" role="alert">{erro}</p>}
 
           {!carregando && !erro && avisos.length === 0 && (
-            <p>Nenhum aviso publicado no momento.</p>
+            <div className="avisos-vazio" role="status">
+              <span aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M5 4h14v16H5z" />
+                  <path d="M8 8h8M8 12h8M8 16h5" />
+                </svg>
+              </span>
+              <h3>Nenhum aviso publicado no momento.</h3>
+              <p>Novos comunicados aparecerão aqui quando forem publicados.</p>
+            </div>
           )}
 
           {avisos.map((aviso) => (
@@ -75,9 +130,14 @@ function AvisosPage() {
               <div className="barra-lateral"></div>
 
               <div className="aviso-conteudo">
-                <span className="aviso-data">
-                  {formatarData(aviso.criado_em)}
-                </span>
+                <div className="aviso-metadados">
+                  <span className={`aviso-categoria aviso-categoria-${aviso.cor}`}>
+                    {aviso.cor === "laranja" ? "Atenção" : "Normal"}
+                  </span>
+                  <span className="aviso-data">
+                    {formatarData(aviso.criado_em)}
+                  </span>
+                </div>
 
                 <h2>{aviso.titulo}</h2>
                 <p>{aviso.descricao}</p>

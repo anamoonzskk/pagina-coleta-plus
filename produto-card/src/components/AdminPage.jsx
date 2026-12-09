@@ -13,6 +13,24 @@ const statusDisponiveis = [
   "Resolvido"
 ];
 
+function formatarDataColeta(valor) {
+  if (!valor) return "—";
+
+  const dataIso = String(valor).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (dataIso) {
+    return `${dataIso[3]}/${dataIso[2]}/${dataIso[1]}`;
+  }
+
+  return valor;
+}
+
+function classeStatus(status) {
+  if (status === "Pendente") return "admin-status-pendente";
+  if (status === "Em andamento") return "admin-status-andamento";
+  if (status === "Resolvido") return "admin-status-resolvido";
+  return "";
+}
+
 function AdminPage() {
   const [filtro, setFiltro] = useState("Todos");
   const [aba, setAba] = useState("ocorrencias");
@@ -251,98 +269,254 @@ async function visualizarFoto(caminho) {
   return (
     <main className="admin-page">
       <div className="admin-header">
-        <h1>Painel Administrativo</h1>
-        <p>
-          Gerencie as ocorrências registradas
-          pela comunidade de Esteio.
-        </p>
-        <button onClick={sair}>Sair da conta</button>
+        <div className="admin-header-copy">
+          <span className="admin-kicker">COLETA+ / ÁREA ADMINISTRATIVA</span>
+          <h1>Painel Administrativo</h1>
+          <p>
+            Gerencie as ocorrências registradas
+            pela comunidade de Esteio.
+          </p>
+        </div>
+        <button className="admin-sair" type="button" onClick={sair}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Sair da conta
+        </button>
       </div>
 
-<div className="admin-abas">
-  <button
-    className={aba === "ocorrencias" ? "ativa" : ""}
-    onClick={() => setAba("ocorrencias")}
-  >
-    Ocorrências
-  </button>
+      <div className="admin-abas" role="group" aria-label="Seções administrativas">
+        <button
+          type="button"
+          aria-pressed={aba === "ocorrencias"}
+          className={aba === "ocorrencias" ? "ativa" : ""}
+          onClick={() => setAba("ocorrencias")}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M8 4h8m-8 4h8m-8 4h5m-8-9h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7l-4 1V5a2 2 0 0 1 2-2Z"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Ocorrências
+        </button>
 
-  <button
-    className={aba === "avisos" ? "ativa" : ""}
-    onClick={() => setAba("avisos")}
-  >
-    Gerenciar avisos
-  </button>
+        <button
+          type="button"
+          aria-pressed={aba === "avisos"}
+          className={aba === "avisos" ? "ativa" : ""}
+          onClick={() => setAba("avisos")}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 13V9a2 2 0 0 1 2-2h3l8-4v16l-8-4H6a2 2 0 0 1-2-2Zm5 2 2 6h4l-3-7"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M20 8a5 5 0 0 1 0 6"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+          </svg>
+          Gerenciar avisos
+        </button>
 
-  <button
-    className={aba === "mapa" ? "ativa" : ""}
-    onClick={() => setAba("mapa")}
-  >
-    Avisos no mapa
-  </button>
+        <button
+          type="button"
+          aria-pressed={aba === "mapa"}
+          className={aba === "mapa" ? "ativa" : ""}
+          onClick={() => setAba("mapa")}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinejoin="round"
+            />
+            <circle
+              cx="12"
+              cy="10"
+              r="2.5"
+              stroke="currentColor"
+              strokeWidth="1.7"
+            />
+          </svg>
+          Avisos no mapa
+        </button>
 
-  <button
-    className={aba === "horarios" ? "ativa" : ""}
-    onClick={() => setAba("horarios")}
-  >
-    Gerenciar horários
-  </button>
-</div>
-{aba === "avisos" && <GerenciarAvisos />}
-{aba === "mapa" && (
-  <Suspense fallback={<p>Carregando gerenciamento do mapa...</p>}>
-    <GerenciarAvisosMapa />
-  </Suspense>
-)}
-{aba === "horarios" && <GerenciarHorarios />}
+        <button
+          type="button"
+          aria-pressed={aba === "horarios"}
+          className={aba === "horarios" ? "ativa" : ""}
+          onClick={() => setAba("horarios")}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="3.5"
+              y="5"
+              width="17"
+              height="15.5"
+              rx="2.5"
+              stroke="currentColor"
+              strokeWidth="1.7"
+            />
+            <path
+              d="M7.5 3.5v3M16.5 3.5v3M4 9.5h16M8 13h2m4 0h2m-8 3.5h2"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+          </svg>
+          Dias de coleta
+        </button>
+      </div>
 
-{aba === "ocorrencias" && (
- <>
+      {aba === "avisos" && <GerenciarAvisos />}
+      {aba === "mapa" && (
+        <Suspense fallback={<p className="admin-carregando">Carregando gerenciamento do mapa...</p>}>
+          <GerenciarAvisosMapa />
+        </Suspense>
+      )}
+      {aba === "horarios" && <GerenciarHorarios />}
+
+      {aba === "ocorrencias" && (
+        <>
       <div className="admin-cards">
-        <div className="admin-card">
-          <span>Total de ocorrências</span>
-          <h2>{total}</h2>
+        <div className="admin-card admin-card-total">
+          <div className="admin-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M8 4h8m-8 4h8m-8 4h5m-8-9h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7l-4 1V5a2 2 0 0 1 2-2Z"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <span>Total de ocorrências</span>
+            <h2>{total}</h2>
+          </div>
         </div>
 
-        <div className="admin-card">
-          <span>Pendentes</span>
-          <h2>{pendentes}</h2>
+        <div className="admin-card admin-card-pendente">
+          <div className="admin-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              />
+              <path
+                d="M12 7v5l3 2"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <span>Pendentes</span>
+            <h2>{pendentes}</h2>
+          </div>
         </div>
 
-        <div className="admin-card">
-          <span>Em andamento</span>
-          <h2>{andamento}</h2>
+        <div className="admin-card admin-card-andamento">
+          <div className="admin-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M20 7v5h-5M4 17v-5h5"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <span>Em andamento</span>
+            <h2>{andamento}</h2>
+          </div>
         </div>
 
-        <div className="admin-card">
-          <span>Resolvidas</span>
-          <h2>{resolvidas}</h2>
+        <div className="admin-card admin-card-resolvido">
+          <div className="admin-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="m5 12 4.5 4.5L19 7"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <span>Resolvidas</span>
+            <h2>{resolvidas}</h2>
+          </div>
         </div>
       </div>
 
       <section className="admin-tabela">
         <div className="admin-tabela-topo">
-          <h2>Ocorrências recebidas</h2>
-
-          <select
-            value={filtro}
-            onChange={(e) => setFiltro(e.target.value)}
-          >
-            <option>Todos</option>
-            {statusDisponiveis.map((status) => (
-              <option key={status}>{status}</option>
-            ))}
-          </select>
+          <div>
+            <h2>Ocorrências recebidas</h2>
+            <p>Acompanhe os registros enviados pelos moradores e atualize cada status.</p>
+          </div>
+          <label className="admin-filtro" htmlFor="admin-filtro-status">
+            <span>Filtrar por status</span>
+            <select
+              id="admin-filtro-status"
+              value={filtro}
+              onChange={(e) => setFiltro(e.target.value)}
+            >
+              <option>Todos</option>
+              {statusDisponiveis.map((status) => (
+                <option key={status}>{status}</option>
+              ))}
+            </select>
+          </label>
         </div>
 
-        {mensagem && <p role="status">{mensagem}</p>}
+        <div className="admin-tabela-resumo">
+          Exibindo {ocorrenciasFiltradas.length}{" "}
+          {ocorrenciasFiltradas.length === 1 ? "ocorrência" : "ocorrências"}
+        </div>
+
+        {mensagem && <p className="admin-feedback" role="status">{mensagem}</p>}
 
         {ocorrenciasFiltradas.length === 0 ? (
           <div className="admin-vazio">
             <p>Nenhuma ocorrência encontrada.</p>
           </div>
         ) : (
-          <div style={{ overflowX: "auto" }}>
+          <div className="admin-lista-container">
             <table className="admin-lista">
               <thead>
                 <tr>
@@ -396,9 +570,10 @@ async function visualizarFoto(caminho) {
     </span>
   )}
 </td>
-<td>{item.data_coleta || "—"}</td>
+<td>{formatarDataColeta(item.data_coleta)}</td>
                     <td>
                       <select
+                        className={`admin-status-select ${classeStatus(item.status)}`}
                         value={item.status}
                         disabled={salvandoId === item.id}
                         onChange={(e) =>
@@ -419,8 +594,8 @@ async function visualizarFoto(caminho) {
           </div>
         )}
       </section>
-      </>
-)}
+        </>
+      )}
 
 {fotoVisualizada && (
   <div

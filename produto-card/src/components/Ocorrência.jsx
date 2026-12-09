@@ -1,6 +1,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { supabase } from "../lib/supabaseClient";
+import "./Ocorrencia.css";
 
 const formularioInicial = {
   tipo: "",
@@ -16,6 +17,31 @@ const formatosPermitidos = [
   "image/png",
   "image/webp"
 ];
+
+const iconesCampo = {
+  tipo: ["M9 5h6M9 3h6a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2Z", "M8 12h8M8 16h8"],
+  bairro: ["M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z", "M12 10h.01"],
+  endereco: ["M3 10.5 12 3l9 7.5", "M5 9v11h14V9", "M9 20v-6h6v6"],
+  email: ["M3 5h18v14H3z", "m3 6 9 7 9-7"],
+  data: ["M4 6h16v15H4z", "M8 3v6M16 3v6M4 11h16"],
+  descricao: ["M4 5h16v12H9l-5 4V5Z", "M8 9h8M8 13h5"],
+  foto: ["M3 5h18v14H3z", "M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z", "m4 17 5-5 3 3 3-4 5 6"]
+};
+
+function IconeCampo({ tipo }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {iconesCampo[tipo].map((caminho) => (
+        <path key={caminho} d={caminho} />
+      ))}
+    </svg>
+  );
+}
 
 function OcorrenciaForm() {
   const [formulario, setFormulario] = useState(formularioInicial);
@@ -210,7 +236,8 @@ function OcorrenciaForm() {
           {/* TIPO DE OCORRÊNCIA */}
           <div className="campo">
             <label htmlFor="tipo">
-              Tipo de ocorrência
+              <IconeCampo tipo="tipo" />
+              <span>Tipo de ocorrência</span>
             </label>
 
             <select
@@ -245,7 +272,8 @@ function OcorrenciaForm() {
           {/* BAIRRO */}
           <div className="campo">
             <label htmlFor="bairro">
-              Bairro
+              <IconeCampo tipo="bairro" />
+              <span>Bairro</span>
             </label>
 
             <select
@@ -280,7 +308,8 @@ function OcorrenciaForm() {
           {/* ENDEREÇO */}
           <div className="campo campo-completo">
             <label htmlFor="endereco">
-              Rua e número
+              <IconeCampo tipo="endereco" />
+              <span>Rua e número</span>
             </label>
 
             <input
@@ -298,7 +327,8 @@ function OcorrenciaForm() {
           {/* E-MAIL */}
           <div className="campo campo-completo">
             <label htmlFor="email">
-              E-mail (opcional)
+              <IconeCampo tipo="email" />
+              <span>E-mail (opcional)</span>
             </label>
 
             <input
@@ -325,7 +355,8 @@ function OcorrenciaForm() {
           {/* DATA */}
           <div className="campo">
             <label htmlFor="data">
-              Data da coleta não realizada
+              <IconeCampo tipo="data" />
+              <span>Data da coleta não realizada</span>
             </label>
 
             <input
@@ -339,9 +370,10 @@ function OcorrenciaForm() {
           </div>
 
           {/* DESCRIÇÃO */}
-          <div className="campo">
+          <div className="campo campo-completo">
             <label htmlFor="descricao">
-              Descrição
+              <IconeCampo tipo="descricao" />
+              <span>Descrição</span>
             </label>
 
             <textarea
@@ -357,17 +389,33 @@ function OcorrenciaForm() {
 
           {/* FOTO DA OCORRÊNCIA */}
           <div className="campo campo-completo">
-            <label htmlFor="foto">
-              Foto (opcional)
+            <label htmlFor="foto" className="ocorrencia-label-foto">
+              <IconeCampo tipo="foto" />
+              <span>Foto (opcional)</span>
             </label>
 
             <button
               type="button"
-              className="upload-area"
+              className="upload-area ocorrencia-upload-area"
               disabled={enviando}
               onClick={() => inputFotoRef.current?.click()}
             >
-              + {foto ? foto.name : "Anexar imagem"}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <circle cx="8.5" cy="9" r="1.5" />
+                <path d="m4 17 5-5 3 3 3-4 5 6" />
+              </svg>
+              <span className="ocorrencia-upload-titulo">
+                {foto ? foto.name : "Anexar uma imagem"}
+              </span>
+              <span className="ocorrencia-upload-formatos">
+                JPG, PNG ou WEBP · até 5 MB
+              </span>
             </button>
 
             <input
@@ -379,11 +427,6 @@ function OcorrenciaForm() {
               disabled={enviando}
               onChange={selecionarFoto}
             />
-
-            <small className="email-ajuda">
-              Formatos aceitos: JPG, PNG e WEBP.
-              Tamanho máximo: 5 MB.
-            </small>
 
             {/* PRÉVIA DA IMAGEM */}
             {foto && previewFoto && (
@@ -416,6 +459,17 @@ function OcorrenciaForm() {
           type="submit"
           disabled={enviando}
         >
+          {!enviando && (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          )}
           {enviando
             ? "Enviando..."
             : "Enviar ocorrência"}
@@ -425,11 +479,7 @@ function OcorrenciaForm() {
         {mensagem && (
           <p
             role="status"
-            style={{
-              marginTop: "15px",
-              color: sucesso ? "#176B45" : "#C62828",
-              fontWeight: "600"
-            }}
+            className={sucesso ? "ocorrencia-mensagem sucesso" : "ocorrencia-mensagem erro"}
           >
             {mensagem}
           </p>

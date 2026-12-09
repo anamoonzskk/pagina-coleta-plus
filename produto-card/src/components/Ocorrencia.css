@@ -1,0 +1,531 @@
+.app .ocorrencia-page {
+  width: 100%;
+  max-width: 1120px;
+  min-height: calc(100vh - 60px);
+  margin: 0 auto;
+  padding: 38px 0 68px;
+  background: #f4f5ed;
+  color: #20372c;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.app .ocorrencia-page .ocorrencia-banner {
+  position: relative;
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  padding: clamp(30px, 5vw, 50px);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 78% 18%, rgb(225 235 223 / 10%), transparent 29%),
+    linear-gradient(118deg, #174b36 0%, #176b45 100%);
+  box-shadow: 0 20px 46px rgb(23 75 54 / 15%);
+  color: #ffffff;
+}
+
+.app .ocorrencia-page .ocorrencia-banner::before,
+.app .ocorrencia-page .ocorrencia-banner::after {
+  position: absolute;
+  border: 1px solid rgb(225 235 223 / 12%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.app .ocorrencia-page .ocorrencia-banner::before {
+  top: -110px;
+  right: 68px;
+  width: 290px;
+  height: 290px;
+}
+
+.app .ocorrencia-page .ocorrencia-banner::after {
+  right: -60px;
+  bottom: -180px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgb(225 235 223 / 8%), transparent 68%);
+}
+
+.app .ocorrencia-page .ocorrencia-banner-conteudo {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.app .ocorrencia-page .ocorrencia-banner-conteudo > p {
+  margin: 0 0 14px;
+  color: #d7e8d8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.app .ocorrencia-page .ocorrencia-banner h1 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(2.1rem, 5vw, 3.35rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.app .ocorrencia-page .ocorrencia-banner-conteudo > span {
+  display: block;
+  max-width: 610px;
+  color: rgb(255 255 255 / 84%);
+  font-size: clamp(0.96rem, 2vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.app .ocorrencia-page .ocorrencia-banner-icone {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 104px;
+  height: 104px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 27px;
+  background: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+  backdrop-filter: blur(8px);
+}
+
+.app .ocorrencia-page .ocorrencia-banner-icone svg {
+  width: 53px;
+  height: 53px;
+  stroke: #e1ebdf;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app .ocorrencia-page .layout-ocorrencia {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 26px;
+}
+
+.app .ocorrencia-page .form-card {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgb(23 75 54 / 8%);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgb(23 75 54 / 7%);
+}
+
+.app .ocorrencia-page .form-card > h2 {
+  margin: 0 0 25px;
+  color: #174b36;
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.app .ocorrencia-page .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 20px;
+}
+
+.app .ocorrencia-page .campo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app .ocorrencia-page .campo-completo {
+  grid-column: 1 / -1;
+}
+
+.app .ocorrencia-page .campo label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #304b3d;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.app .ocorrencia-page .campo label svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  stroke: #176b45;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app .ocorrencia-page .campo input,
+.app .ocorrencia-page .campo select,
+.app .ocorrencia-page .campo textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 14px;
+  border: 1px solid #dfe7df;
+  border-radius: 12px;
+  outline: none;
+  background: #fbfcfa;
+  color: #20372c;
+  font: inherit;
+  font-size: 0.92rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.app .ocorrencia-page .campo input::placeholder,
+.app .ocorrencia-page .campo textarea::placeholder {
+  color: #849389;
+  opacity: 1;
+}
+
+.app .ocorrencia-page .campo input:focus-visible,
+.app .ocorrencia-page .campo select:focus-visible,
+.app .ocorrencia-page .campo textarea:focus-visible {
+  border-color: #176b45;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgb(23 107 69 / 11%);
+}
+
+.app .ocorrencia-page .campo select {
+  cursor: pointer;
+}
+
+.app .ocorrencia-page .campo textarea {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.app .ocorrencia-page .email-ajuda {
+  display: block;
+  margin: 0;
+  color: #68796e;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.app .ocorrencia-page .ocorrencia-upload-area {
+  display: flex;
+  width: 100%;
+  min-height: 142px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+  border: 1.5px dashed #9ab6a0;
+  border-radius: 14px;
+  background: #f8faf7;
+  color: #174b36;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.app .ocorrencia-page .ocorrencia-upload-area:hover,
+.app .ocorrencia-page .ocorrencia-upload-area:focus-visible {
+  border-color: #176b45;
+  outline: none;
+  background: #f1f7f0;
+  box-shadow: 0 0 0 4px rgb(23 107 69 / 8%);
+}
+
+.app .ocorrencia-page .ocorrencia-upload-area:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app .ocorrencia-page .ocorrencia-upload-area > svg {
+  width: 27px;
+  height: 27px;
+  margin-bottom: 2px;
+  stroke: #176b45;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app .ocorrencia-page .ocorrencia-upload-titulo {
+  max-width: 100%;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.app .ocorrencia-page .ocorrencia-upload-formatos {
+  color: #68796e;
+  font-size: 0.78rem;
+}
+
+.app .ocorrencia-page .preview-foto {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #e3e9e2;
+  border-radius: 13px;
+  background: #f8faf7;
+}
+
+.app .ocorrencia-page .preview-foto img {
+  display: block;
+  max-width: 100%;
+  max-height: 250px;
+  margin: 0 auto;
+  border-radius: 9px;
+  object-fit: contain;
+}
+
+.app .ocorrencia-page .botao-remover-foto {
+  width: fit-content;
+  margin-top: 10px;
+  padding: 8px 13px;
+  border: 1px solid #b64545;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #9c3333;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.app .ocorrencia-page .botao-remover-foto:hover {
+  background: #fff5f4;
+}
+
+.app .ocorrencia-page .botao-enviar {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 13px;
+  background: #176b45;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.app .ocorrencia-page .botao-enviar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #125638;
+  box-shadow: 0 7px 17px rgb(23 107 69 / 18%);
+}
+
+.app .ocorrencia-page .botao-enviar:focus-visible {
+  outline: 3px solid #8db99a;
+  outline-offset: 3px;
+}
+
+.app .ocorrencia-page .botao-enviar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.app .ocorrencia-page .botao-enviar svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app .ocorrencia-page .ocorrencia-mensagem {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.app .ocorrencia-page .ocorrencia-mensagem.sucesso {
+  background: #edf6ed;
+  color: #176b45;
+}
+
+.app .ocorrencia-page .ocorrencia-mensagem.erro {
+  background: #fff1ef;
+  color: #a83932;
+}
+
+.app .ocorrencia-page .aviso-privacidade {
+  margin: 17px 0 0;
+  color: #65756a;
+  font-size: 0.79rem;
+  line-height: 1.65;
+}
+
+.app .ocorrencia-page .como-funciona {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid rgb(23 75 54 / 8%);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgb(23 75 54 / 7%);
+}
+
+.app .ocorrencia-page .como-funciona > h2 {
+  margin: 0 0 22px;
+  color: #174b36;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.app .ocorrencia-page .como-funciona > ol {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  margin: 0;
+  padding: 0;
+  color: #20372c;
+  font-size: inherit;
+  list-style: none;
+}
+
+.app .ocorrencia-page .como-funciona > ol > li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+}
+
+.app .ocorrencia-page .ocorrencia-etapa-numero {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #d9e8d9;
+  border-radius: 12px;
+  background: #f1f7f0;
+  color: #176b45;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.app .ocorrencia-page .como-funciona li h3 {
+  margin: 2px 0 5px;
+  color: #254333;
+  font-size: 0.91rem;
+  font-weight: 700;
+}
+
+.app .ocorrencia-page .como-funciona li p {
+  margin: 0;
+  color: #68796e;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.app .ocorrencia-page .ocorrencia-incentivo {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #d9e8d9;
+  border-radius: 15px;
+  background: #e1ebdf;
+}
+
+.app .ocorrencia-page .ocorrencia-incentivo h3 {
+  margin: 0 0 7px;
+  color: #174b36;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.app .ocorrencia-page .ocorrencia-incentivo p {
+  margin: 0;
+  color: #435d4b;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .app .ocorrencia-page {
+    padding: 28px 22px 54px;
+  }
+
+  .app .ocorrencia-page .layout-ocorrencia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .app .ocorrencia-page {
+    padding: 20px 16px 42px;
+  }
+
+  .app .ocorrencia-page .ocorrencia-banner {
+    min-height: 190px;
+    gap: 16px;
+    padding: 26px 20px;
+    border-radius: 21px;
+  }
+
+  .app .ocorrencia-page .ocorrencia-banner-conteudo > p {
+    margin-bottom: 10px;
+    font-size: 0.62rem;
+  }
+
+  .app .ocorrencia-page .ocorrencia-banner-icone {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+    border-radius: 18px;
+  }
+
+  .app .ocorrencia-page .ocorrencia-banner-icone svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .app .ocorrencia-page .layout-ocorrencia {
+    gap: 17px;
+    margin-top: 18px;
+  }
+
+  .app .ocorrencia-page .form-card,
+  .app .ocorrencia-page .como-funciona {
+    padding: 21px 17px;
+    border-radius: 18px;
+  }
+
+  .app .ocorrencia-page .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .app .ocorrencia-page .campo-completo {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .ocorrencia-page .campo input,
+  .app .ocorrencia-page .campo select,
+  .app .ocorrencia-page .campo textarea,
+  .app .ocorrencia-page .ocorrencia-upload-area,
+  .app .ocorrencia-page .botao-enviar {
+    transition-duration: 0.01ms;
+  }
+}

@@ -13,10 +13,9 @@ const diasSemana = [
 ];
 
 function GerenciarHorarios() {
-  const [horarios, setHorarios] = useState([]);
+  const [diasColeta, setDiasColeta] = useState([]);
   const [bairro, setBairro] = useState("");
   const [dia, setDia] = useState("Segunda-feira");
-  const [horario, setHorario] = useState("");
   const [editandoId, setEditandoId] = useState(null);
   const [mensagem, setMensagem] = useState("");
   const [salvando, setSalvando] = useState(false);
@@ -31,19 +30,18 @@ function GerenciarHorarios() {
 
     const { data, error } = await supabase
       .from("horarios")
-      .select("*")
-      .order("horario", { ascending: true });
+      .select("id, bairro, dia");
 
     if (error) {
       setMensagem("Erro ao carregar: " + error.message);
     } else {
       const ordenados = (data || []).sort(
         (a, b) =>
-          diasSemana.indexOf(a.dia) -
-          diasSemana.indexOf(b.dia)
+          (a.bairro || "").localeCompare(b.bairro || "", "pt-BR") ||
+          diasSemana.indexOf(a.dia) - diasSemana.indexOf(b.dia)
       );
 
-      setHorarios(ordenados);
+      setDiasColeta(ordenados);
     }
 
     setCarregando(false);
@@ -52,7 +50,6 @@ function GerenciarHorarios() {
   function limparFormulario() {
     setBairro("");
     setDia("Segunda-feira");
-    setHorario("");
     setEditandoId(null);
   }
 
@@ -60,8 +57,8 @@ function GerenciarHorarios() {
     evento.preventDefault();
     setMensagem("");
 
-    if (!bairro.trim() || !horario) {
-      setMensagem("Preencha todos os campos.");
+    if (!bairro.trim()) {
+      setMensagem("Informe o bairro.");
       return;
     }
 
@@ -69,8 +66,7 @@ function GerenciarHorarios() {
 
     const dados = {
       bairro: bairro.trim(),
-      dia,
-      horario
+      dia
     };
 
     const editando = editandoId !== null;
@@ -91,8 +87,8 @@ function GerenciarHorarios() {
     } else {
       setMensagem(
         editando
-          ? "Horário atualizado com sucesso!"
-          : "Horário cadastrado com sucesso!"
+          ? "Dia de coleta atualizado com sucesso!"
+          : "Dia de coleta cadastrado com sucesso!"
       );
 
       limparFormulario();
@@ -106,17 +102,16 @@ function GerenciarHorarios() {
     setEditandoId(item.id);
     setBairro(item.bairro);
     setDia(item.dia);
-    setHorario(item.horario.slice(0, 5));
     setMensagem("");
 
     document
-      .getElementById("form-horarios")
+      .getElementById("form-dias-coleta")
       ?.scrollIntoView({ behavior: "smooth" });
   }
 
   async function excluirHorario(id) {
     const confirmar = window.confirm(
-      "Tem certeza de que deseja excluir este horário?"
+      "Tem certeza de que deseja excluir este dia de coleta?"
     );
 
     if (!confirmar) return;
@@ -134,7 +129,7 @@ function GerenciarHorarios() {
     if (error) {
       setMensagem("Erro ao excluir: " + error.message);
     } else {
-      setMensagem("Horário excluído com sucesso!");
+      setMensagem("Dia de coleta excluído com sucesso!");
 
       if (editandoId === id) {
         limparFormulario();
@@ -151,16 +146,16 @@ function GerenciarHorarios() {
       <section className="gh-card">
         <h2>
           {editandoId !== null
-            ? "Editar horário de coleta"
-            : "Cadastrar horário de coleta"}
+            ? "Editar dia de coleta"
+            : "Cadastrar dia de coleta"}
         </h2>
 
         <p className="gh-subtitulo">
-          Organize os dias e horários de coleta dos bairros.
+          Cadastre os dias da semana da coleta comum por bairro.
         </p>
 
         <form
-          id="form-horarios"
+          id="form-dias-coleta"
           className="gh-form"
           onSubmit={salvarHorario}
         >
@@ -193,20 +188,6 @@ function GerenciarHorarios() {
                 ))}
               </select>
             </div>
-
-            <div>
-              <label htmlFor="gh-horario">
-                Horário
-              </label>
-
-              <input
-                id="gh-horario"
-                type="time"
-                value={horario}
-                onChange={(e) => setHorario(e.target.value)}
-                required
-              />
-            </div>
           </div>
 
           <button
@@ -218,7 +199,7 @@ function GerenciarHorarios() {
               ? "Aguarde..."
               : editandoId !== null
               ? "Salvar alterações"
-              : "+ Cadastrar horário"}
+              : "+ Cadastrar dia"}
           </button>
 
           {editandoId !== null && (
@@ -241,16 +222,16 @@ function GerenciarHorarios() {
       </section>
 
       <section className="gh-card">
-        <h2>Horários cadastrados</h2>
+        <h2>Dias de coleta cadastrados</h2>
 
         <p className="gh-subtitulo">
-          Total de horários: {horarios.length}
+          Total de dias: {diasColeta.length}
         </p>
 
         {carregando ? (
-          <p>Carregando horários...</p>
-        ) : horarios.length === 0 ? (
-          <p>Nenhum horário cadastrado.</p>
+          <p>Carregando dias de coleta...</p>
+        ) : diasColeta.length === 0 ? (
+          <p>Nenhum dia de coleta cadastrado.</p>
         ) : (
           <div className="gh-tabela-container">
             <table className="gh-tabela">
@@ -258,18 +239,15 @@ function GerenciarHorarios() {
                 <tr>
                   <th>Bairro</th>
                   <th>Dia da semana</th>
-                  <th>Horário</th>
                   <th>Ações</th>
                 </tr>
               </thead>
 
               <tbody>
-                {horarios.map((item) => (
+                {diasColeta.map((item) => (
                   <tr key={item.id}>
                     <td>{item.bairro}</td>
                     <td>{item.dia}</td>
-                    <td>{item.horario.slice(0, 5)}</td>
-
                     <td>
                       <div className="gh-acoes">
                         <button

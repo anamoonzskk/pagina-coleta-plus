@@ -54,40 +54,62 @@ function App() {
 
   return (
     <div className="app">
-      <Header onNavigate={navegar} />
+      <Header onNavigate={navegar} pagina={pagina} />
 
-      {pagina === "inicio" && (
-        <HomePage onNavigate={navegar} />
-      )}
+      <div
+        key={pagina}
+        className={pagina !== "admin" ? "pagina-publica-entrada" : undefined}
+      >
+        {pagina === "inicio" && (
+          <HomePage onNavigate={navegar} />
+        )}
 
-      {pagina === "horarios" && (
-        <HorariosPage />
-      )}
+        {pagina === "horarios" && (
+          <HorariosPage />
+        )}
 
-      {pagina === "avisos" && (
-<AvisosPage />
-      )}
+        {pagina === "avisos" && (
+          <AvisosPage
+            key={pagina}
+            onNavigate={navegar}
+          />
+        )}
 
-      {pagina === "ocorrencias" && (
-        <main className="conteudo" id="ocorrencias">
-          <div className="titulo-pagina">
-            <h1>Registrar ocorrência</h1>
-            <p>
-              Nos ajude a identificar e resolver
-              problemas na coleta.
-            </p>
-          </div>
+        {pagina === "ocorrencias" && (
+          <main className="conteudo ocorrencia-page" id="ocorrencias">
+            <header className="ocorrencia-banner">
+              <div className="ocorrencia-banner-conteudo">
+                <p>REGISTRO DE OCORRÊNCIA</p>
+                <h1>Sua cidade, seu cuidado.</h1>
+                <span>
+                  Registre problemas na coleta e ajude a equipe responsável a
+                  compreender o que acontece na sua região.
+                </span>
+              </div>
+              <div className="ocorrencia-banner-icone" aria-hidden="true">
+                <svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect x="10" y="8" width="28" height="34" rx="5" />
+                  <path d="M18 8.5V6h12v2.5M17 19h14M17 25h14M17 31h9" />
+                  <path d="m14 19 .8.8 1.5-1.6M14 25l.8.8 1.5-1.6M14 31l.8.8 1.5-1.6" />
+                </svg>
+              </div>
+            </header>
 
-          <div className="layout-ocorrencia">
-            <OcorrenciaForm />
-            <ComoFunciona />
-          </div>
-        </main>
-      )}
+            <div className="layout-ocorrencia">
+              <OcorrenciaForm />
+              <ComoFunciona />
+            </div>
+          </main>
+        )}
 
-      {pagina === "admin" && (
-        <AdminPage />
-      )}
+        {pagina === "admin" && (
+          <AdminPage />
+        )}
+      </div>
 
       <Chatbot />
     </div>

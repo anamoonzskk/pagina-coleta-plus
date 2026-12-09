@@ -25,3 +25,9 @@ dist-ssr
 .env.local
 .env*.local
 !.env.example
+.env
+**/.env
+.env.*
+!.env.example
+node_modules/
+dist/
